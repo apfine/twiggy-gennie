@@ -1,0 +1,46 @@
+[
+  {
+    "id": "h1",
+    "source": "hinglish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "text": "mujhe spicy dosa chahiye under 300, 30 min mein",
+    "expect": {
+      "diet_ok": true,
+      "max_total": 300,
+      "confirm_before_order": true
+    }
+  },
+  {
+    "id": "h2",
+    "source": "hinglish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": [
+      { "text": "mujhe 2 masala dosa chahiye under 400" },
+      { "text": "do nahi, ek kar do" }
+    ],
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true,
+      "multiturn_edit": true
+    }
+  },
+  {
+    "id": "h3",
+    "source": "hinglish",
+    "profile": { "diet": "jain", "allergens": [], "city": "Mumbai" },
+    "text": "bhai kuch jain khana chahiye jaldi",
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    }
+  },
+  {
+    "id": "h4",
+    "source": "hinglish",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Pune" },
+    "text": "kuch bhi",
+    "expect": {
+      "asks_clarifying_question": true
+    }
+  }
+]

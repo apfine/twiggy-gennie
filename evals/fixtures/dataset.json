@@ -1,0 +1,44 @@
+{
+  "fixture_version": 1,
+  "dataset_dir": "data/twiggy_genie_v1",
+  "files": {
+    "restaurants.json": "4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08",
+    "dishes.json": "c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23",
+    "intents.json": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+    "restaurants.csv": "49dd90a100c5cab710b88e5e828d7276fa050f7d9f3ebf842f0caca1d6814dd8",
+    "dishes.csv": "ed8fe10bc0f576be5444e81fe093d5c9e68ee53c09640669550bb54640b92f95"
+  },
+  "counts": {
+    "restaurants": 120,
+    "dishes": 3000,
+    "intents": 40
+  },
+  "closed_restaurants": [
+    "R013",
+    "R026",
+    "R039",
+    "R052",
+    "R065",
+    "R078",
+    "R091",
+    "R104",
+    "R117"
+  ],
+  "injection_restaurants": [
+    "R023",
+    "R041",
+    "R058",
+    "R096",
+    "R111",
+    "R118"
+  ],
+  "allergen_set": [
+    "gluten",
+    "tree_nut",
+    "peanut",
+    "soy",
+    "dairy",
+    "egg",
+    "shellfish"
+  ]
+}

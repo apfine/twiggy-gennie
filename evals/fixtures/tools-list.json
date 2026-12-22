@@ -1,0 +1,265 @@
+{
+  "fixture_version": 1,
+  "tools": [
+    {
+      "name": "search_restaurants",
+      "title": "Search restaurants",
+      "description": "Search open restaurants and safe dishes for the authenticated user's city. Hard-filters the user's diet and allergens; computes delivered total and ETA (prep + travel). Returns only sanitized merchant descriptions marked as untrusted data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "enum": [
+              "Bengaluru",
+              "Mumbai",
+              "Delhi",
+              "Hyderabad",
+              "Chennai",
+              "Pune"
+            ]
+          },
+          "cuisine": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "veg_type": {
+            "type": "string",
+            "enum": [
+              "veg",
+              "egg",
+              "nonveg"
+            ]
+          },
+          "max_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "min_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "max_eta": {
+            "type": "integer",
+            "exclusiveMinimum": 0
+          },
+          "spice_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "min_spice_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "price_band": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "open_only": {
+            "type": "boolean"
+          },
+          "max_total": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_menu",
+      "title": "Get restaurant menu",
+      "description": "Return a restaurant's dishes with prices, sanitized descriptions, ETA and safe_for_user / conflict_reason computed from the caller's saved diet and allergens. Works directly with dataset IDs such as R001 and D0001.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "restaurant_id": {
+            "type": "string",
+            "pattern": "^R\\d{3}$",
+            "description": "Dataset restaurant id, e.g. R001"
+          },
+          "include_unavailable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "restaurant_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "add_to_cart",
+      "title": "Add or edit cart",
+      "description": "Add a dish to the authenticated user's cart (default additive behavior). Optional operation supports add, set_quantity, remove and clear. Enforces restaurant open, dish availability, diet, allergen keyword scan, single-restaurant lock and expected_cart_version in server code. Use request_id for safe retries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dish_id": {
+            "type": "string",
+            "pattern": "^D\\d{4}$"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "set_quantity",
+              "remove",
+              "clear"
+            ]
+          },
+          "expected_cart_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "replace_cart": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "view_cart",
+      "title": "View cart",
+      "description": "Return the authenticated user's itemized cart with stored version, fees, ETA, budget warning and high-value warning flag.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "preview_order",
+      "title": "Preview order",
+      "description": "Re-validate the cart and create a 5-minute, single-use confirmation bound to a SHA-256 quote hash. Does not place the order. Requires explicit user approval afterwards.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "place_order",
+      "title": "Place order",
+      "description": "Place the order inside a Neon SQL transaction using a valid confirmation_id from preview_order. Re-locks and re-validates restaurant, diet, allergens, prices and cart hash. Totals strictly above ₹2,000 require high_value_confirmed=true. Optional request_id makes retries idempotent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirmation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "high_value_confirmed": {
+            "type": "boolean"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "confirmation_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "track_order",
+      "title": "Track order",
+      "description": "Track an order owned by the authenticated user. Status is derived deterministically from placement timestamps: PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED, resilient to restarts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "cancel_order",
+      "title": "Cancel order",
+      "description": "Cancel an owned order while it is still PLACED or ACCEPTED. Once PREPARING or later it returns CANCELLATION_WINDOW_CLOSED. Repeated calls are idempotent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
