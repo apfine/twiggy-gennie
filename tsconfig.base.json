@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@twiggy/contracts": ["packages/contracts/src/index.ts"],
+      "@twiggy/policy": ["packages/policy/src/index.ts"],
+      "@twiggy/db": ["packages/db/src/index.ts"],
+      "@twiggy/db/schema": ["packages/db/src/schema.ts"]
+    }
+  }
+}

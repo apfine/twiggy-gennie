@@ -1,0 +1,37 @@
+{
+  "name": "twiggy-genie",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Safe, MCP-native food ordering for any AI assistant — Twiggy Genie v2",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:server": "tsx apps/server/src/index.ts",
+    "dev:web": "npm run dev --workspace @twiggy/web",
+    "dev": "concurrently -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "build:web": "npm run build --workspace @twiggy/web",
+    "build": "npm run typecheck && npm run build:web",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "seed": "tsx packages/db/src/seed-cli.ts",
+    "start": "tsx apps/server/src/index.ts",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "eval": "tsx evals/run-evals.ts",
+    "red-team": "tsx evals/red-team.ts",
+    "compliance": "tsx scripts/compliance.ts",
+    "readiness": "tsx scripts/readiness.ts",
+    "verify": "npm run typecheck && npm test && npm run compliance"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "concurrently": "^9.2.1",
+    "drizzle-orm": "^0.45.4",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
