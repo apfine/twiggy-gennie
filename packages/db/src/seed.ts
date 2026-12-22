@@ -51,7 +51,7 @@ export interface SeedSummary {
 }
 
 export function defaultDatasetDir(): string {
-  return process.env.DATASET_DIR ?? path.resolve(process.cwd(), "data", "twiggy_genie_v1");
+  return process.env.DATASET_DIR ?? path.resolve(process.cwd(), ".data", "twiggy_genie_v1");
 }
 
 function readJson<T>(dir: string, file: string): T {

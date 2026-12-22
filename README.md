@@ -14,7 +14,7 @@ npm run dev
 - API + MCP: `http://localhost:8787` (`POST /mcp`, `POST /api/eval/token`)
 - Web: `http://localhost:3000`
 
-The API uses embedded PGlite when `DATABASE_URL` is unset, and auto-seeds `R001`–`R120` / `D0001`–`D3000` from `data/twiggy_genie_v1`.
+The API uses embedded PGlite when `DATABASE_URL` is unset, and auto-seeds `R001`–`R120` / `D0001`–`D3000` from `.data/twiggy_genie_v1`. This dataset is ignored by Git; place the supplied dataset there before starting from a fresh clone, or set `DATASET_DIR` to its location.
 
 ```bash
 npm test

@@ -11,7 +11,7 @@ interface Intent {
 
 async function main() {
   const intents = JSON.parse(
-    readFileSync(path.resolve("data/twiggy_genie_v1/intents.json"), "utf8"),
+    readFileSync(path.resolve(".data/twiggy_genie_v1/intents.json"), "utf8"),
   ) as Intent[];
   const server = await startTestServer({
     env: { RATE_EVAL_TOKEN_MAX: "5000", RATE_AUTH_MAX: "5000", CHAT_ENGINE: "rule_based" },

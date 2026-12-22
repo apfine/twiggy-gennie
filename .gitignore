@@ -8,6 +8,7 @@ node_modules/
 !.env.example
 
 .data/
+data/
 .prompts/
 
 .DS_Store

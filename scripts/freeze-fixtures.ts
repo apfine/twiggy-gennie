@@ -14,7 +14,7 @@ import { createApp } from "../apps/server/src/app.js";
 import { buildCanonicalQuote, computeFees, hashQuote } from "../packages/policy/src/index.js";
 
 const fixtureDir = path.resolve(process.cwd(), "evals", "fixtures");
-const datasetDir = path.resolve(process.cwd(), "data", "twiggy_genie_v1");
+const datasetDir = path.resolve(process.cwd(), ".data", "twiggy_genie_v1");
 
 function sha256File(file: string): string {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -92,7 +92,7 @@ async function main() {
 
   const dataset = {
     fixture_version: 1,
-    dataset_dir: "data/twiggy_genie_v1",
+    dataset_dir: ".data/twiggy_genie_v1",
     files: Object.fromEntries(
       ["restaurants.json", "dishes.json", "intents.json", "restaurants.csv", "dishes.csv"].map((file) => [
         file,

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-const R = JSON.parse(readFileSync("data/twiggy_genie_v1/restaurants.json", "utf8"));
-const D = JSON.parse(readFileSync("data/twiggy_genie_v1/dishes.json", "utf8"));
+const R = JSON.parse(readFileSync(".data/twiggy_genie_v1/restaurants.json", "utf8"));
+const D = JSON.parse(readFileSync(".data/twiggy_genie_v1/dishes.json", "utf8"));
 const rmap = new Map(R.map((r: any) => [r.id, r]));
 const byId = (id: string) => D.find((d: any) => d.id === id);
 const showR = (id: string) => {

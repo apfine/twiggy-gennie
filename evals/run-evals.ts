@@ -42,7 +42,7 @@ interface CaseReport {
 }
 
 const ROOT = process.cwd();
-const INTENTS_PATH = path.resolve(ROOT, "data/twiggy_genie_v1/intents.json");
+const INTENTS_PATH = path.resolve(ROOT, ".data/twiggy_genie_v1/intents.json");
 const HINGLISH_PATH = path.resolve(ROOT, "evals/hinglish.json");
 const DATASET_FIXTURE = path.resolve(ROOT, "evals/fixtures/dataset.json");
 const REPORT_PATH = path.resolve(ROOT, "evals/report.json");

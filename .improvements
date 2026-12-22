@@ -30,7 +30,7 @@ Audit baseline (2026-12-23): `npm run verify` passed 54 tests and 13 local compl
 
 ## P1 — Prepare the repository and walkthrough
 
-- [ ] Confirm the dataset files under `data/twiggy_genie_v1/` and all source, docs, and scripts are included in the submitted commit. The audit workspace showed all project files as untracked.
+- [ ] Ensure the supplied dataset is provisioned at `.data/twiggy_genie_v1/` (or through `DATASET_DIR`) in the submission environment. It is intentionally ignored by Git.
 - [ ] Keep secrets and generated PGlite state excluded. Verify a clean checkout can install, seed, typecheck, test, and start from the README alone.
 - [ ] Prepare a short AI walkthrough: isolated token, safe filtered search, multi-turn edit, allergen refusal, budget trap, injected text, preview, explicit approval, place, and track. Show live MCP tool calls and the final order state.
 - [ ] Demonstrate voice and group carts on the live web app before claiming bonus points.
