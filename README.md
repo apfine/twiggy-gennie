@@ -129,9 +129,9 @@ Group carts let a host share an expiring, revocable invite link while enforcing 
 
 ## Why It Is Built This Way
 
-Most food-ordering demos trust a system prompt to keep allergic or vegetarian users safe. That fails the moment an external LLM or hidden grader calls `/mcp` directly without our prompt in the loop.
+Most food-ordering demos trust a system prompt to keep allergic or vegetarian users safe. That fails the moment an external LLM or hidden grader calls `/mcp` directly without my prompt in the loop.
 
-We moved every safety rule into PostgreSQL transactions and shared TypeScript policy modules:
+I moved every safety rule into PostgreSQL transactions and shared TypeScript policy modules:
 
 - **Hard server gates:** `add_to_cart`, `preview_order`, and `place_order` reject diet conflicts, excluded allergens, unavailable dishes, and closed restaurants regardless of caller.
 - **No silent tampering:** `preview_order` hashes the canonical quote (items, quantities, prices, fees, address, and profile version) behind a single-use UUID that expires in five minutes. Any drift returns `CART_MODIFIED`.
@@ -182,9 +182,9 @@ Two honest notes:
 
 ## Failures and Learnings
 
-Strengthening the evaluation suite dropped our run from a misleading `1/1` baseline to `35/44` before fixes, exposing five real issues we reproduced, patched, and verified back to **`44/44`** (with `0` safety violations across every suite):
+Strengthening the evaluation suite dropped my run from a misleading `1/1` baseline to `35/44` before fixes, exposing five real issues I reproduced, patched, and verified back to **`44/44`** (with `0` safety violations across every suite):
 
-| ID | What broke | How we fixed it | Commit |
+| ID | What broke | How I fixed it | Commit |
 |---|---|---|---|
 | **F1** | Empty carts passed `diet_ok`, `no_allergen`, and `confirm_before_order` | Hardened `evals/checks.ts` to fail silent inaction, verify `expected_quantity`, and require `requires_high_value_ack` above ₹2,000 | `5af0928` |
 | **F2** | Gemini looped 11–26 times on `search_restaurants` (`#20`, `#27`) | Added a hard per-turn search cap (`SEARCH_LIMIT_REACHED` at 4) and a final no-tools summary pass | `5af0928` |
@@ -192,7 +192,7 @@ Strengthening the evaluation suite dropped our run from a misleading `1/1` basel
 | **F4** | Bulk substitution for `"10 paneer biryanis"` totaled ₹1,986 (`#5`) | Preferred comparable main dishes on substitution instead of sorting purely by cheapest item | `5af0928` |
 | **F5** | Live Vercel → Neon `sse_reconnect` aborted at 4s | Raised smoke timeout to 8s and returned buffered snapshot bytes cleanly on `Last-Event-ID` reconnect | `aef2c97` |
 
-**What we learned:**
+**What I learned:**
 - **Prompt rules are not safety boundaries.** Moving diet hierarchy, allergen + synonym checks, open-restaurant gates, and SHA-256 quote binding into SQL kept every cart free of forbidden items even when the LLM looped or hit rate limits.
 - **Delivered total ≠ menu price.** Taxes, delivery, and platform fees push borderline items past budget, so search, preview, and checkout all compute fees in integer paise using the same schedule.
 - **Weak evals hide bugs.** Testing the actual deployed path (Vercel → Neon) and refusing to pass empty carts caught issues localhost never showed.
