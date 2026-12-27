@@ -3,10 +3,12 @@ node_modules/
 **/*.tsbuildinfo
 *.log
 
-.env
-.env.*
+.*
+!.gitignore
 !.env.example
 
+.env
+.env.*
 .data/
 data/
 .prompts/
