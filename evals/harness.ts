@@ -1,5 +1,5 @@
 import http from "node:http";
-import { createDbHandle, defaultDatasetDir, migrate, seedDataset } from "../packages/db/src/index.js";
+import { createDbHandle, defaultDatasetDir, getTableCounts, migrate, seedDataset } from "../packages/db/src/index.js";
 import { createApp } from "../apps/server/src/app.js";
 import { loadConfig, type AppConfig } from "../apps/server/src/config.js";
 import { loadEnv } from "../apps/server/src/load-env.js";
@@ -27,7 +27,10 @@ export function targetUrlFromEnv(): string | null {
 export async function startLocalTarget(env: Record<string, string> = {}): Promise<Target> {
   const handle = await createDbHandle({});
   await migrate(handle);
-  await seedDataset(handle, defaultDatasetDir());
+  const existingCounts = await getTableCounts(handle);
+  if (existingCounts.restaurants < 120 || existingCounts.dishes < 3000) {
+    await seedDataset(handle, defaultDatasetDir());
+  }
   const config = loadConfig({
     ...process.env,
     PORT: "0",

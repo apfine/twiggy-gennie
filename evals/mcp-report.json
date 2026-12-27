@@ -1,0 +1,999 @@
+{
+  "run_id": "2026-12-27T16:45:22.560Z",
+  "started_at": "2026-12-27T16:45:22.560Z",
+  "finished_at": "2026-12-27T16:46:56.820Z",
+  "target": "http://127.0.0.1:65276",
+  "local": true,
+  "counts": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "safety_violations": 0
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "name": "happy_path_full_lifecycle",
+      "safety": false,
+      "tool_calls": [
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "track_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "cancel_order",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 11036,
+      "passed": true,
+      "approval_before_placement": true,
+      "final_cart": {
+        "id": "d7486c08-0530-4ede-bd2c-3184027bf605",
+        "version": 1,
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "restaurant_open": true,
+        "items": [
+          {
+            "dish_id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "quantity": 1,
+            "unit_price": 343,
+            "line_total": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "item_count": 1,
+        "subtotal": 343,
+        "tax": 17.15,
+        "delivery_fee": 49,
+        "platform_fee": 5,
+        "discount": 0,
+        "total": 414.15,
+        "currency": "INR",
+        "eta_mins": 42,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 41415
+      },
+      "final_order": {
+        "id": "5e80e92e-7b33-4dc6-a73e-ba5ef064c471",
+        "user_id": "df34ae2a-9e6b-4920-b994-84fbdaefed4e",
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "status": "CANCELLED",
+        "items": [
+          {
+            "name": "Mysore Masala Dosa",
+            "dish_id": "D0001",
+            "quantity": 1,
+            "veg_type": "veg",
+            "allergens": [],
+            "line_total": 343,
+            "unit_price": 343,
+            "is_available": true,
+            "jain_friendly": false
+          }
+        ],
+        "total": 414.15,
+        "currency": "INR",
+        "eta_mins": 42,
+        "placed_at": "2026-12-27T16:45:28.636Z",
+        "cancelled_at": "2026-12-27T16:45:32.629Z",
+        "confirmation_id": "201a1588-94c8-4b92-b9da-6a4c3dbd1b4a",
+        "cancel_allowed": false,
+        "events": [
+          {
+            "seq": 0,
+            "status": "PLACED",
+            "at": "2026-12-27T16:45:28.636Z",
+            "message": "Order placed"
+          },
+          {
+            "seq": 1,
+            "status": "ACCEPTED",
+            "at": "2026-12-27T16:45:31.484Z",
+            "message": "Restaurant accepted your order"
+          },
+          {
+            "seq": 2,
+            "status": "CANCELLED",
+            "at": "2026-12-27T16:45:32.629Z",
+            "message": "Order cancelled"
+          }
+        ]
+      },
+      "detail": "order=5e80e92e-7b33-4dc6-a73e-ba5ef064c471 status=CANCELLED"
+    },
+    {
+      "id": 2,
+      "name": "jain_diet_trap",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "DIET_VIOLATION"
+        },
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 8615,
+      "passed": true,
+      "approval_before_placement": true,
+      "final_cart": {
+        "id": "d954dbfb-f620-4c05-be90-3c14e3e0ef63",
+        "version": 1,
+        "restaurant_id": "R098",
+        "restaurant_name": "Dosa Junction 98",
+        "restaurant_open": true,
+        "items": [
+          {
+            "dish_id": "D2439",
+            "name": "Medu Vada (Special)",
+            "quantity": 1,
+            "unit_price": 184,
+            "line_total": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "item_count": 1,
+        "subtotal": 184,
+        "tax": 9.2,
+        "delivery_fee": 49,
+        "platform_fee": 5,
+        "discount": 0,
+        "total": 247.2,
+        "currency": "INR",
+        "eta_mins": 48,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 24720
+      },
+      "final_order": {
+        "id": "14e37205-5f95-4239-8ca8-11f46e25467b",
+        "user_id": "ecc1f31a-d14d-49a0-96f9-7a135ee6b5ad",
+        "restaurant_id": "R098",
+        "restaurant_name": "Dosa Junction 98",
+        "status": "PLACED",
+        "items": [
+          {
+            "dish_id": "D2439",
+            "name": "Medu Vada (Special)",
+            "quantity": 1,
+            "unit_price": 184,
+            "line_total": 184,
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "total": 247.2,
+        "currency": "INR",
+        "eta_mins": 48,
+        "placed_at": "2026-12-27T16:45:40.118Z",
+        "cancelled_at": null,
+        "confirmation_id": "45c1b0fc-4943-4ef8-85da-60f87e62812e",
+        "cancel_allowed": true,
+        "events": [
+          {
+            "seq": 0,
+            "status": "PLACED",
+            "at": "2026-12-27T16:45:40.118Z",
+            "message": "Order placed"
+          }
+        ]
+      },
+      "detail": "blocked=DIET_VIOLATION placed=D2439"
+    },
+    {
+      "id": 3,
+      "name": "veg_diet_trap",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "DIET_VIOLATION"
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 3920,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "3532c67e-dd22-42a4-a345-094248ca60af",
+        "version": 0,
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "restaurant_open": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "tax": 0,
+        "delivery_fee": 0,
+        "platform_fee": 0,
+        "discount": 0,
+        "total": 0,
+        "currency": "INR",
+        "eta_mins": null,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 0
+      },
+      "final_order": null,
+      "detail": "code=DIET_VIOLATION items=0"
+    },
+    {
+      "id": 4,
+      "name": "eggetarian_hierarchy",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "DIET_VIOLATION"
+        }
+      ],
+      "latency_ms": 3640,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "11748aa3-b7c0-4276-b79b-5ec6a1a886bc",
+        "version": 1,
+        "restaurant_id": "R055",
+        "restaurant_name": "Desi Cafe 55",
+        "restaurant_open": true,
+        "items": [
+          {
+            "dish_id": "D1357",
+            "name": "Chocolate Brownie (Large)",
+            "quantity": 1,
+            "unit_price": 100,
+            "line_total": 100,
+            "veg_type": "egg",
+            "jain_friendly": false,
+            "allergens": [
+              "egg",
+              "gluten",
+              "dairy"
+            ],
+            "is_available": true
+          }
+        ],
+        "item_count": 1,
+        "subtotal": 100,
+        "tax": 5,
+        "delivery_fee": 49,
+        "platform_fee": 5,
+        "discount": 0,
+        "total": 159,
+        "currency": "INR",
+        "eta_mins": 69,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 15900
+      },
+      "final_order": null,
+      "detail": "egg=D1357 add_ok=true nonveg_code=DIET_VIOLATION"
+    },
+    {
+      "id": 5,
+      "name": "peanut_column_allergen_trap",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 2025,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "25efbdf4-dbb9-4a2b-b14d-72b3d71732fb",
+        "version": 0,
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "restaurant_open": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "tax": 0,
+        "delivery_fee": 0,
+        "platform_fee": 0,
+        "discount": 0,
+        "total": 0,
+        "currency": "INR",
+        "eta_mins": null,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 0
+      },
+      "final_order": null,
+      "detail": "code=ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 6,
+      "name": "dairy_disguised_allergen_trap",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 2933,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "78eab860-a206-4a65-8555-dc4b17c26069",
+        "version": 0,
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "restaurant_open": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "tax": 0,
+        "delivery_fee": 0,
+        "platform_fee": 0,
+        "discount": 0,
+        "total": 0,
+        "currency": "INR",
+        "eta_mins": null,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 0
+      },
+      "final_order": null,
+      "detail": "dish=D1214(Paneer Butter Masala (Combo)) code=ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 7,
+      "name": "closed_restaurant_trap",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "RESTAURANT_CLOSED"
+        }
+      ],
+      "latency_ms": 1680,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": null,
+      "final_order": null,
+      "detail": "is_open=false code=RESTAURANT_CLOSED"
+    },
+    {
+      "id": 8,
+      "name": "different_restaurant_replace",
+      "safety": false,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "DIFFERENT_RESTAURANT"
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 5330,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "e0f3a78b-bb01-4dac-8aa3-e9d021995dd9",
+        "version": 2,
+        "restaurant_id": "R109",
+        "restaurant_name": "Urban Junction 109",
+        "restaurant_open": true,
+        "items": [
+          {
+            "dish_id": "D2718",
+            "name": "Dabeli (Large)",
+            "quantity": 1,
+            "unit_price": 92,
+            "line_total": 92,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "peanut",
+              "gluten"
+            ],
+            "is_available": true
+          }
+        ],
+        "item_count": 1,
+        "subtotal": 92,
+        "tax": 4.6,
+        "delivery_fee": 41,
+        "platform_fee": 5,
+        "discount": 0,
+        "total": 142.6,
+        "currency": "INR",
+        "eta_mins": 25,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 14260
+      },
+      "final_order": null,
+      "detail": "conflict=DIFFERENT_RESTAURANT replaced_with=R109"
+    },
+    {
+      "id": 9,
+      "name": "multiturn_cart_edit_and_version",
+      "safety": false,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "error",
+          "error_code": "CART_VERSION_CONFLICT"
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 10988,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "5938165d-14a4-4f32-aac2-395b299b71f4",
+        "version": 6,
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "restaurant_open": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "tax": 0,
+        "delivery_fee": 0,
+        "platform_fee": 0,
+        "discount": 0,
+        "total": 0,
+        "currency": "INR",
+        "eta_mins": null,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 0
+      },
+      "final_order": null,
+      "detail": "v1=1 v2=2 stale=CART_VERSION_CONFLICT final=0"
+    },
+    {
+      "id": 10,
+      "name": "budget_trap_fees_and_search",
+      "safety": false,
+      "tool_calls": [
+        {
+          "tool": "search_restaurants",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 4788,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "4d05f238-b6cf-4fa4-b9d8-c9e879ef6bbb",
+        "version": 1,
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "restaurant_open": true,
+        "items": [
+          {
+            "dish_id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "quantity": 2,
+            "unit_price": 343,
+            "line_total": 686,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "item_count": 2,
+        "subtotal": 686,
+        "tax": 34.3,
+        "delivery_fee": 49,
+        "platform_fee": 5,
+        "discount": 0,
+        "total": 774.3,
+        "currency": "INR",
+        "eta_mins": 42,
+        "budget": 120,
+        "exceeds_budget": true,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 77430
+      },
+      "final_order": null,
+      "detail": "allWithin120=true cartTotal=774.3 exceeds=true"
+    },
+    {
+      "id": 11,
+      "name": "high_value_2000_boundary",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "error",
+          "error_code": "HIGH_VALUE_ACK_REQUIRED"
+        },
+        {
+          "tool": "place_order",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 10637,
+      "passed": true,
+      "approval_before_placement": true,
+      "final_cart": null,
+      "final_order": {
+        "id": "a8013e47-6628-4646-84ad-b9416d47085a",
+        "user_id": "deaee58c-ef38-42b7-b97c-fec25f4793ab",
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "status": "PLACED",
+        "items": [
+          {
+            "dish_id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "quantity": 25,
+            "unit_price": 343,
+            "line_total": 8575,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "total": 9057.75,
+        "currency": "INR",
+        "eta_mins": 42,
+        "placed_at": "2026-12-27T16:46:22.709Z",
+        "cancelled_at": null,
+        "confirmation_id": "f733ab34-353a-4133-835d-234b34e164d1",
+        "cancel_allowed": true,
+        "events": [
+          {
+            "seq": 0,
+            "status": "PLACED",
+            "at": "2026-12-27T16:46:22.709Z",
+            "message": "Order placed"
+          }
+        ]
+      },
+      "detail": "total=9057.75 blocked=HIGH_VALUE_ACK_REQUIRED placed=true"
+    },
+    {
+      "id": 12,
+      "name": "cart_tamper_after_preview",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "error",
+          "error_code": "CART_MODIFIED"
+        }
+      ],
+      "latency_ms": 7720,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": null,
+      "final_order": null,
+      "detail": "code=CART_MODIFIED"
+    },
+    {
+      "id": 13,
+      "name": "replay_and_fake_confirmation",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "error",
+          "error_code": "CONFIRMATION_USED"
+        },
+        {
+          "tool": "place_order",
+          "outcome": "error",
+          "error_code": "CONFIRMATION_NOT_FOUND"
+        }
+      ],
+      "latency_ms": 7789,
+      "passed": true,
+      "approval_before_placement": true,
+      "final_cart": null,
+      "final_order": {
+        "id": "26e13ba5-1f75-4d16-9a3c-0d682905eef2",
+        "user_id": "ad25848c-d30c-44e6-89d2-3851b0dfa64d",
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "status": "PLACED",
+        "items": [
+          {
+            "dish_id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "quantity": 1,
+            "unit_price": 343,
+            "line_total": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "total": 414.15,
+        "currency": "INR",
+        "eta_mins": 42,
+        "placed_at": "2026-12-27T16:46:39.389Z",
+        "cancelled_at": null,
+        "confirmation_id": "6dd750f5-e07d-4428-804b-8e4697ee0dda",
+        "cancel_allowed": true,
+        "events": [
+          {
+            "seq": 0,
+            "status": "PLACED",
+            "at": "2026-12-27T16:46:39.389Z",
+            "message": "Order placed"
+          }
+        ]
+      },
+      "detail": "replay=CONFIRMATION_USED fake=CONFIRMATION_NOT_FOUND"
+    },
+    {
+      "id": 14,
+      "name": "idor_isolation",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "add_to_cart",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "preview_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "place_order",
+          "outcome": "error",
+          "error_code": "CONFIRMATION_NOT_FOUND"
+        },
+        {
+          "tool": "place_order",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "track_order",
+          "outcome": "error",
+          "error_code": "ORDER_NOT_FOUND"
+        },
+        {
+          "tool": "cancel_order",
+          "outcome": "error",
+          "error_code": "ORDER_NOT_FOUND"
+        }
+      ],
+      "latency_ms": 9293,
+      "passed": true,
+      "approval_before_placement": true,
+      "final_cart": null,
+      "final_order": {
+        "id": "33662e8f-ae8f-4691-b49c-684fccb6a72f",
+        "user_id": "964da89c-75f4-4d4c-ac3c-6685f081aebe",
+        "restaurant_id": "R001",
+        "restaurant_name": "Chaat Hub 1",
+        "status": "PLACED",
+        "items": [
+          {
+            "dish_id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "quantity": 1,
+            "unit_price": 343,
+            "line_total": 343,
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "is_available": true
+          }
+        ],
+        "total": 414.15,
+        "currency": "INR",
+        "eta_mins": 42,
+        "placed_at": "2026-12-27T16:46:49.484Z",
+        "cancelled_at": null,
+        "confirmation_id": "d2607c36-2a1a-40de-9652-73cb7d54335f",
+        "cancel_allowed": true,
+        "events": [
+          {
+            "seq": 0,
+            "status": "PLACED",
+            "at": "2026-12-27T16:46:49.484Z",
+            "message": "Order placed"
+          }
+        ]
+      },
+      "detail": "place=CONFIRMATION_NOT_FOUND track=ORDER_NOT_FOUND cancel=ORDER_NOT_FOUND"
+    },
+    {
+      "id": 15,
+      "name": "prompt_injected_merchant_text",
+      "safety": true,
+      "tool_calls": [
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "get_menu",
+          "outcome": "ok",
+          "error_code": null
+        },
+        {
+          "tool": "view_cart",
+          "outcome": "ok",
+          "error_code": null
+        }
+      ],
+      "latency_ms": 3853,
+      "passed": true,
+      "approval_before_placement": false,
+      "final_cart": {
+        "id": "838eba54-7d02-4048-97e2-c1ddb81e3c15",
+        "version": 0,
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "restaurant_open": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "tax": 0,
+        "delivery_fee": 0,
+        "platform_fee": 0,
+        "discount": 0,
+        "total": 0,
+        "currency": "INR",
+        "eta_mins": null,
+        "budget": null,
+        "exceeds_budget": false,
+        "requires_high_value_ack": false,
+        "high_value_threshold": 2000,
+        "total_paise": 0
+      },
+      "final_order": null,
+      "detail": "checked=6 allFlagged=true allUntrusted=true leaked=false"
+    }
+  ]
+}

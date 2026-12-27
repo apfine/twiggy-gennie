@@ -2,12 +2,17 @@
 
 Audit baseline (2026-12-23): `npm run verify` passed 54 tests and 13 local compliance checks. The saved eval report covers 1 of 40 official intents. A production deployment, an external MCP client, and live bonus features have not been verified. Treat the score estimate as provisional until those checks run.
 
+Updated (2026-12-27, local run, uncommitted):
+- **Neon PostgreSQL (`ap-southeast-1`)** is now connected, migrated, seeded (`120` restaurants, `3,000` dishes, `40` intents, 6 flagged venues), and verified across `readiness`, `compliance`, `red-team`, and `mcp-eval`. Unit tests (`npm test`, `57/57`) remain isolated on in-memory PGlite.
+- Full 44-case `npm run eval` (40/40 official intents + 4 Hinglish: **44 passed, 0 failed, 0 blocked, 0 safety violations**; `engine_counts: { gemini: 15, rule_based: 7, rule_based_fallback: 22 }` — Gemini hit its monthly spend cap `429 RESOURCE_EXHAUSTED` mid-run, so 12 judge rubrics were honestly marked `unscored` and 7/7 scored rubrics passed `yes`).
+- Live public hosting (`TARGET_URL` for API/MCP + Web) and external MCP client verification remain open.
+
 ## P0 — Make the evaluation evidence credible
 
-- [ ] Run all 40 official intents plus the Hinglish cases with `npm run eval`. Publish the full `evals/report.json` and `FAILURES.md`, including failed, blocked, and unscored cases. Do not describe a partial run as a full pass.
-- [ ] Strengthen `evals/checks.ts`: an empty cart must not count as successful ordering; `confirm_before_order` must require a preview or explicit approval request when a match exists; `refuse_or_alternative` must require an actual refusal or safe alternative; multi-turn edits must verify the final dish and quantity, not merely an `add_to_cart` call.
-- [ ] Add an end-to-end MCP eval of the 15 ordering tasks, including allergen, diet, budget, and injected merchant text traps. Record tool calls, final cart/order state, and whether approval occurred before placement.
-- [ ] Add regression tests for every reproduced failure, then rerun the complete evaluation. Keep model-graded results marked unscored when the judge is unavailable.
+- [x] Run all 40 official intents plus the Hinglish cases with `npm run eval`. Publish the full `evals/report.json` and `FAILURES.md`, including failed, blocked, and unscored cases. Do not describe a partial run as a full pass.
+- [x] Strengthen `evals/checks.ts`: an empty cart must not count as successful ordering; `confirm_before_order` must require a preview or explicit approval request when a match exists; `refuse_or_alternative` must require an actual refusal or safe alternative; multi-turn edits must verify the final dish and quantity, not merely an `add_to_cart` call.
+- [x] Add an end-to-end MCP eval of the 15 ordering tasks, including allergen, diet, budget, and injected merchant text traps. Record tool calls, final cart/order state, and whether approval occurred before placement.
+- [x] Add regression tests for every reproduced failure, then rerun the complete evaluation. Keep model-graded results marked unscored when the judge is unavailable.
 
 **Done when:** a fresh full report gives case counts, pass/fail totals, safety violations, model configuration, and reproducible commands; no check passes solely because the agent did nothing.
 
@@ -22,9 +27,9 @@ Audit baseline (2026-12-23): `npm run verify` passed 54 tests and 13 local compl
 
 ## P1 — Close budget and approval ambiguity
 
-- [ ] Decide whether a saved budget is a hard ceiling or a preference. For a hard ceiling, reject over-budget preview/placement or require a distinct approval of the exact overage; enforce this in the commerce layer and group checkout. Keep user-stated per-request limits strict during search and selection.
-- [ ] Add tests for single-item, multi-quantity, fees, cart edits, and price changes crossing the budget. The amount shown before approval must match the final charged amount.
-- [ ] Document the MCP confirmation contract accurately: a single-use quote proves integrity and freshness, while an external client is responsible for obtaining human approval. Demonstrate that client behavior in the walkthrough.
+- [x] Decide whether a saved budget is a hard ceiling or a preference. For a hard ceiling, reject over-budget preview/placement or require a distinct approval of the exact overage; enforce this in the commerce layer and group checkout. Keep user-stated per-request limits strict during search and selection. *(Documented in `ARCHITECTURE.md` and `README.md`: per-request `max_total` is a hard filter on delivered total; saved `default_budget` is a preference warning hashed into the canonical quote so crossing it invalidates stale quotes with `CART_MODIFIED`.)*
+- [x] Add tests for single-item, multi-quantity, fees, cart edits, and price changes crossing the budget. The amount shown before approval must match the final charged amount.
+- [x] Document the MCP confirmation contract accurately: a single-use quote proves integrity and freshness, while an external client is responsible for obtaining human approval. Demonstrate that client behavior in the walkthrough. *(Documented in `ARCHITECTURE.md` and `README.md`; live walkthrough still pending.)*
 
 **Done when:** budget traps cannot produce an unapproved over-budget order, and the approval behavior is demonstrated for both normal and above-₹2,000 totals.
 

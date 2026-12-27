@@ -1,10 +1,11 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { resolveApiBase } from "@/lib/embedded-api";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const COOKIE = "tg_token";
-const API_BASE = process.env.API_BASE_URL ?? "http://127.0.0.1:8787";
 
 function cookieOptions() {
   return {
@@ -28,8 +29,10 @@ export async function GET() {
     return NextResponse.json({ ok: true, profile: null });
   }
   let response: Response;
+  let apiBase = "embedded";
   try {
-    response = await fetch(`${API_BASE}/api/profile`, {
+    apiBase = await resolveApiBase();
+    response = await fetch(`${apiBase}/api/profile`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
@@ -74,8 +77,10 @@ export async function POST(request: NextRequest) {
           };
 
   let response: Response;
+  let apiBase = "embedded";
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    apiBase = await resolveApiBase();
+    response = await fetch(`${apiBase}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -87,7 +92,7 @@ export async function POST(request: NextRequest) {
         ok: false,
         error: {
           code: "MODEL_UNAVAILABLE",
-          message: `Twiggy API is not reachable at ${API_BASE}. Start it with npm run dev:server.`,
+          message: `Twiggy API is not reachable at ${apiBase}. Start it with npm run dev:server.`,
           details: { cause },
         },
       },

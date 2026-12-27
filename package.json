@@ -19,6 +19,7 @@
     "start": "tsx apps/server/src/index.ts",
     "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
     "eval": "tsx evals/run-evals.ts",
+    "mcp-eval": "tsx evals/mcp-eval.ts",
     "red-team": "tsx evals/red-team.ts",
     "compliance": "tsx scripts/compliance.ts",
     "readiness": "tsx scripts/readiness.ts",

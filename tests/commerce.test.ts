@@ -1158,4 +1158,95 @@ test("preview, place, confirmation binding, tamper invalidation and high-value g
     assert.equal(exactPlaced.isError, false, JSON.stringify(exactPlaced.data));
     assert.equal(exactPlaced.data.total, 2000);
   });
+
+  await t.test("budget crossings via fees, multi-quantity edits, and price changes stay consistent", async () => {
+    // 1. Single item whose base price is under the saved budget, but fees push total over.
+    const feeUser = await newUser(server, {
+      diet: "veg",
+      allergens: [],
+      city: "Bengaluru",
+      budget: 250,
+    });
+    await addItem(server, feeUser.token, "D9601", 1);
+    const feeCart = await server.callTool(feeUser.token, "view_cart", {});
+    assert.equal(feeCart.isError, false);
+    const singlePreview = await preview(server, feeUser.token);
+    assert.ok(singlePreview.fees.subtotal <= 250, "base price is under budget");
+    assert.ok(singlePreview.total > 250, "delivered total crosses budget due to fees");
+    assert.equal(singlePreview.exceeds_budget, true);
+    assert.equal(singlePreview.budget, 250);
+    assert.equal(feeCart.data.cart.exceeds_budget, true);
+    assert.ok(singlePreview.warnings.some((w: string) => /budget/i.test(w)));
+
+    // 2. Multi-quantity edit crossing saved budget invalidates prior quote.
+    const qtyUser = await newUser(server, {
+      diet: "veg",
+      allergens: [],
+      city: "Bengaluru",
+      budget: 350,
+    });
+    await addItem(server, qtyUser.token, "D9601", 1);
+    const beforeQty = await preview(server, qtyUser.token);
+    assert.equal(beforeQty.exceeds_budget, false);
+    const editRes = await server.callTool(qtyUser.token, "add_to_cart", {
+      dish_id: "D9601",
+      quantity: 2,
+      operation: "set_quantity",
+    });
+    assert.equal(editRes.isError, false);
+    const staleQty = expectToolError(
+      await server.callTool(qtyUser.token, "place_order", {
+        confirmation_id: beforeQty.confirmation_id,
+      }),
+      "CART_MODIFIED",
+      409,
+    );
+    assert.ok(staleQty.details.changed_fields.includes("warnings"));
+    const afterQty = await preview(server, qtyUser.token);
+    assert.equal(afterQty.exceeds_budget, true);
+    assert.ok(afterQty.total > 350);
+
+    // 3. Price change crossing saved budget invalidates quote; fresh preview matches charged total.
+    const priceUser = await newUser(server, {
+      diet: "veg",
+      allergens: [],
+      city: "Bengaluru",
+      budget: 350,
+    });
+    await addItem(server, priceUser.token, "D9601", 1);
+    const beforePrice = await preview(server, priceUser.token);
+    assert.equal(beforePrice.exceeds_budget, false);
+    const [originalDish] = await server.handle.db
+      .select({ pricePaise: dishes.pricePaise })
+      .from(dishes)
+      .where(eq(dishes.id, "D9601"));
+    await server.handle.db
+      .update(dishes)
+      .set({ pricePaise: 40000 })
+      .where(eq(dishes.id, "D9601"));
+    try {
+      const stalePrice = expectToolError(
+        await server.callTool(priceUser.token, "place_order", {
+          confirmation_id: beforePrice.confirmation_id,
+        }),
+        "CART_MODIFIED",
+        409,
+      );
+      assert.ok(stalePrice.details.changed_fields.includes("warnings"));
+      const freshPreview = await preview(server, priceUser.token);
+      assert.equal(freshPreview.exceeds_budget, true);
+      const placed = await server.callTool(priceUser.token, "place_order", {
+        confirmation_id: freshPreview.confirmation_id,
+      });
+      assert.equal(placed.isError, false, JSON.stringify(placed.data));
+      assert.equal(placed.data.total, freshPreview.total);
+    } finally {
+      if (originalDish) {
+        await server.handle.db
+          .update(dishes)
+          .set({ pricePaise: originalDish.pricePaise })
+          .where(eq(dishes.id, "D9601"));
+      }
+    }
+  });
 });

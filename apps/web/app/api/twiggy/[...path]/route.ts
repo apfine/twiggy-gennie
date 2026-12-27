@@ -1,16 +1,17 @@
 import { cookies } from "next/headers";
 import { NextRequest } from "next/server";
+import { resolveApiBase } from "@/lib/embedded-api";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const API_BASE = process.env.API_BASE_URL ?? "http://127.0.0.1:8787";
 const COOKIE = "tg_token";
 
 async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   const search = request.nextUrl.search;
-  const target = `${API_BASE}/${path.join("/")}${search}`;
+  const apiBase = await resolveApiBase();
+  const target = `${apiBase}/${path.join("/")}${search}`;
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
 
@@ -43,7 +44,7 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
         ok: false,
         error: {
           code: "MODEL_UNAVAILABLE",
-          message: `Twiggy API is not reachable at ${API_BASE}. Start it with npm run dev:server.`,
+          message: `Twiggy API is not reachable at ${apiBase}. Start it with npm run dev:server.`,
           details: { cause },
         },
       },

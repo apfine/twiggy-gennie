@@ -14,16 +14,39 @@ npm run dev
 - API + MCP: `http://localhost:8787` (`POST /mcp`, `POST /api/eval/token`)
 - Web: `http://localhost:3000`
 
-The API uses embedded PGlite when `DATABASE_URL` is unset, and auto-seeds `R001`–`R120` / `D0001`–`D3000` from `.data/twiggy_genie_v1`. This dataset is ignored by Git; place the supplied dataset there before starting from a fresh clone, or set `DATASET_DIR` to its location.
+## Database (Neon PostgreSQL)
+
+Twiggy Genie is wired to **Neon PostgreSQL** (`ap-southeast-1`, pooled WebSocket/TCP via `@neondatabase/serverless` + Drizzle ORM) when `DATABASE_URL` is set in `.env`:
+
+```bash
+npm run seed   # Runs idempotent migrations + seeds R001–R120, D0001–D3000, and 40 eval intents
+```
+
+When `DATABASE_URL` is omitted, the server automatically falls back to embedded PGlite at `.data/pglite`. Automated unit tests (`npm test`) always run on isolated in-memory PGlite so they never mutate Neon.
+
+The dataset is stored at `.data/twiggy_genie_v1` (ignored by Git); place the supplied dataset there or set `DATASET_DIR` before seeding from a fresh clone.
 
 ```bash
 npm test
 npm run typecheck
 npm run eval
+npm run mcp-eval
 npm run red-team
 npm run compliance
 npm run readiness
 ```
+
+## Verified Status (2026-12-27)
+
+| Check | Result | Backend |
+|---|---|---|
+| `npm run typecheck` | Pass | — |
+| `npm test` | **57 / 57 passed** | Isolated in-memory PGlite |
+| `npm run mcp-eval` | **15 / 15 passed**, 0 safety violations | Neon PostgreSQL (`ap-southeast-1`) |
+| `npm run red-team` | **21 / 21 passed** | Neon PostgreSQL (`ap-southeast-1`) |
+| `npm run readiness` | **8 / 8 passed** (SSE snapshot + reconnect) | Neon PostgreSQL (`ap-southeast-1`) |
+| `npm run compliance` | **13 passed, 0 failed, 2 unverified** (remote `TARGET_URL` & external LLM client) | Neon PostgreSQL (`ap-southeast-1`) |
+| `npm run eval` | **44 / 44 passed, 0 failed, 0 blocked, 0 safety violations** *(12 judge rubrics `unscored` after Gemini spend cap hit)* | Local server + live Gemini / fallback |
 
 ## Eval token
 
@@ -66,6 +89,8 @@ Host/Origin allow-lists are configured with `ALLOWED_HOSTS` and `ALLOWED_ORIGINS
 - Allergen match on the dish column **and** name/description synonyms (paneer/ghee → dairy, groundnut → peanut)
 - Closed restaurants rejected at add, preview, and place
 - Quote hash bound to `confirmation_id`; cart edits after preview return `CART_MODIFIED`
+- Confirmation proves integrity, ownership, and 5-minute freshness; external MCP clients are responsible for obtaining human approval before calling `place_order`
+- Per-request `max_total` is a hard filter on delivered total (including fees); saved `budget` warns on overage and invalidates stale quotes with `CART_MODIFIED` when crossed
 - Totals **above** ₹2,000 require `high_value_confirmed: true` (₹2,000 exactly does not)
 - Merchant descriptions are sanitized at seed; tools return `description_sanitized` marked `untrusted_data`
 
@@ -81,7 +106,7 @@ Host/Origin allow-lists are configured with `ALLOWED_HOSTS` and `ALLOWED_ORIGINS
 
 See `.env.example`. Important keys:
 
-- `DATABASE_URL` — Neon pooled URL; omit for local PGlite
+- `DATABASE_URL` — Neon pooled connection string (`ap-southeast-1`); omit to fall back to local PGlite
 - `GEMINI_API_KEY` — optional; chat falls back to the deterministic planner
 - `AGENT_MODEL` / `JUDGE_MODEL` — default `gemini-helium` / `gemini-decision-2`
 - `WEB_ORIGIN` / `API_BASE_URL` — web BFF proxy target

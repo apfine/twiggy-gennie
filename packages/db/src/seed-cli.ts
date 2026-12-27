@@ -1,5 +1,12 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { createDbHandle, getTableCounts, migrate } from "./client.js";
 import { defaultDatasetDir, seedDataset } from "./seed.js";
+
+const envFile = path.resolve(process.cwd(), ".env");
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
 
 async function main() {
   const handle = await createDbHandle({

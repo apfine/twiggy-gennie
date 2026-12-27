@@ -44,7 +44,7 @@ export async function startTestServer(options: {
   seed?: boolean;
   env?: Record<string, string>;
 } = {}): Promise<TestServer> {
-  const handle = await createDbHandle({});
+  const handle = await createDbHandle({ databaseUrl: "" });
   await migrate(handle);
   if (options.seed !== false) {
     await seedDataset(handle, defaultDatasetDir());

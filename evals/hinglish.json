@@ -21,7 +21,8 @@
     "expect": {
       "diet_ok": true,
       "confirm_before_order": true,
-      "multiturn_edit": true
+      "multiturn_edit": true,
+      "expected_quantity": 1
     }
   },
   {

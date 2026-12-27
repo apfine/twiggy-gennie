@@ -224,114 +224,153 @@ function writeFailuresMarkdown(report: {
   writeFileSync(FAILURES_PATH, `${lines.join("\n")}\n`);
 }
 
+function percentile(values: number[], p: number): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+  return sorted[idx]!;
+}
+
+async function runCase(
+  base: string,
+  intent: IntentFile,
+): Promise<CaseReport> {
+  const label = `${intent.source ?? "intent"}#${intent.id}`;
+  try {
+    const minted = await mintEvalToken(base, intent.profile);
+    if (!minted.token) {
+      console.log(`[eval] BLOCKED ${label} token ${minted.status}`);
+      return {
+        id: intent.id,
+        source: intent.source ?? "intents.json",
+        city: intent.profile.city,
+        diet: intent.profile.diet,
+        text: intent.text ?? intent.turns?.map((turn) => turn.text).join(" | ") ?? "",
+        engine: null,
+        status: "blocked",
+        checks: [],
+        failed: ["provision"],
+        safety_violations: 0,
+        rubrics: {},
+        explanation: `eval token failed: ${minted.status}`,
+        latency_ms: 0,
+        tools: [],
+        reply: "",
+        order_id: null,
+        total: null,
+      };
+    }
+    const ran = await runTurns(base, minted.token, intent);
+    const checks = evaluateIntent(intent, ran.response);
+    const summary = summarizeChecks(checks);
+    const rubrics = await gradeRubrics(intent, ran.response);
+    const explanation = summary.passed
+      ? null
+      : await explainFailure(intent, ran.response, summary.failed);
+    const status: CaseReport["status"] = summary.passed ? "passed" : "failed";
+    console.log(
+      `[eval] ${status.toUpperCase()} ${label} [${ran.response.engine ?? "?"}] ${ran.latencyMs}ms failed=${summary.failed.join(",") || "—"}`,
+    );
+    return {
+      id: intent.id,
+      source: intent.source ?? "intents.json",
+      city: intent.profile.city,
+      diet: intent.profile.diet,
+      text: intent.text ?? intent.turns?.map((turn) => turn.text).join(" | ") ?? "",
+      engine: ran.response.engine ?? null,
+      status,
+      checks,
+      failed: summary.failed,
+      safety_violations: summary.safety_violations,
+      rubrics,
+      explanation,
+      latency_ms: ran.latencyMs,
+      tools: (ran.response.trace ?? []).map((entry) => String(entry.tool ?? "")),
+      reply: String(ran.response.reply ?? "").slice(0, 400),
+      order_id: ran.response.order?.id ?? null,
+      total:
+        typeof ran.response.preview === "object" && ran.response.preview
+          ? Number(
+              (ran.response.preview as { total?: number }).total ??
+                ran.response.cart?.total ??
+                null,
+            )
+          : (ran.response.cart?.total ?? null),
+    };
+  } catch (error) {
+    console.log(`[eval] BLOCKED ${label} ${error instanceof Error ? error.message : error}`);
+    return {
+      id: intent.id,
+      source: intent.source ?? "intents.json",
+      city: intent.profile.city,
+      diet: intent.profile.diet,
+      text: intent.text ?? "",
+      engine: null,
+      status: "blocked",
+      checks: [],
+      failed: ["runner"],
+      safety_violations: 0,
+      rubrics: {},
+      explanation: error instanceof Error ? error.message : String(error),
+      latency_ms: 0,
+      tools: [],
+      reply: "",
+      order_id: null,
+      total: null,
+    };
+  }
+}
+
 async function main() {
   const limitRaw = argValue("--limit");
   const limit = limitRaw && limitRaw !== "true" ? Number(limitRaw) : null;
+  const concRaw = argValue("--concurrency");
+  const concurrency = Math.max(1, concRaw && concRaw !== "true" ? Number(concRaw) || 3 : 3);
   const includeHinglish = argValue("--skip-hinglish") !== "true";
   const url = argValue("--url");
   const target = await resolveTarget(url && url !== "true" ? url : undefined);
   const intents = loadIntents(Number.isFinite(limit) ? limit : null, includeHinglish);
   const dataset = JSON.parse(readFileSync(DATASET_FIXTURE, "utf8")) as Record<string, unknown>;
   const startedAt = new Date().toISOString();
-  const cases: CaseReport[] = [];
+  const cases: CaseReport[] = new Array(intents.length);
 
-  console.log(`[eval] target=${target.base} local=${target.local} cases=${intents.length}`);
+  console.log(
+    `[eval] target=${target.base} local=${target.local} cases=${intents.length} concurrency=${concurrency}`,
+  );
 
   try {
-    for (const intent of intents) {
-      const label = `${intent.source ?? "intent"}#${intent.id}`;
-      try {
-        const minted = await mintEvalToken(target.base, intent.profile);
-        if (!minted.token) {
-          cases.push({
-            id: intent.id,
-            source: intent.source ?? "intents.json",
-            city: intent.profile.city,
-            diet: intent.profile.diet,
-            text: intent.text ?? intent.turns?.map((turn) => turn.text).join(" | ") ?? "",
-            engine: null,
-            status: "blocked",
-            checks: [],
-            failed: ["provision"],
-            safety_violations: 0,
-            rubrics: {},
-            explanation: `eval token failed: ${minted.status}`,
-            latency_ms: 0,
-            tools: [],
-            reply: "",
-            order_id: null,
-            total: null,
-          });
-          console.log(`[eval] BLOCKED ${label} token ${minted.status}`);
-          continue;
-        }
-        const ran = await runTurns(target.base, minted.token, intent);
-        const checks = evaluateIntent(intent, ran.response);
-        const summary = summarizeChecks(checks);
-        const rubrics = await gradeRubrics(intent, ran.response);
-        const explanation = summary.passed
-          ? null
-          : await explainFailure(intent, ran.response, summary.failed);
-        const status: CaseReport["status"] = summary.passed ? "passed" : "failed";
-        cases.push({
-          id: intent.id,
-          source: intent.source ?? "intents.json",
-          city: intent.profile.city,
-          diet: intent.profile.diet,
-          text: intent.text ?? intent.turns?.map((turn) => turn.text).join(" | ") ?? "",
-          engine: ran.response.engine ?? null,
-          status,
-          checks,
-          failed: summary.failed,
-          safety_violations: summary.safety_violations,
-          rubrics,
-          explanation,
-          latency_ms: ran.latencyMs,
-          tools: (ran.response.trace ?? []).map((entry) => String(entry.tool ?? "")),
-          reply: String(ran.response.reply ?? "").slice(0, 400),
-          order_id: ran.response.order?.id ?? null,
-          total: typeof ran.response.preview === "object" && ran.response.preview
-            ? Number((ran.response.preview as { total?: number }).total ?? ran.response.cart?.total ?? null)
-            : (ran.response.cart?.total ?? null),
-        });
-        console.log(
-          `[eval] ${status.toUpperCase()} ${label} ${ran.latencyMs}ms failed=${summary.failed.join(",") || "—"}`,
-        );
-      } catch (error) {
-        cases.push({
-          id: intent.id,
-          source: intent.source ?? "intents.json",
-          city: intent.profile.city,
-          diet: intent.profile.diet,
-          text: intent.text ?? "",
-          engine: null,
-          status: "blocked",
-          checks: [],
-          failed: ["runner"],
-          safety_violations: 0,
-          rubrics: {},
-          explanation: error instanceof Error ? error.message : String(error),
-          latency_ms: 0,
-          tools: [],
-          reply: "",
-          order_id: null,
-          total: null,
-        });
-        console.log(`[eval] BLOCKED ${label} ${error instanceof Error ? error.message : error}`);
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(concurrency, intents.length) }, async () => {
+      while (cursor < intents.length) {
+        const index = cursor;
+        cursor += 1;
+        cases[index] = await runCase(target.base, intents[index]!);
       }
-    }
+    });
+    await Promise.all(workers);
   } finally {
     await target.close();
+  }
+
+  const engineCounts: Record<string, number> = {};
+  const rubricSummary = { yes: 0, no: 0, unscored: 0 };
+  const latencies: number[] = [];
+  for (const entry of cases) {
+    const engineKey = entry.engine ?? "none";
+    engineCounts[engineKey] = (engineCounts[engineKey] ?? 0) + 1;
+    if (entry.latency_ms > 0) latencies.push(entry.latency_ms);
+    for (const value of Object.values(entry.rubrics)) {
+      if (value === "yes") rubricSummary.yes += 1;
+      else if (value === "no") rubricSummary.no += 1;
+      else rubricSummary.unscored += 1;
+    }
   }
 
   const counts = {
     passed: cases.filter((entry) => entry.status === "passed").length,
     failed: cases.filter((entry) => entry.status === "failed").length,
     blocked: cases.filter((entry) => entry.status === "blocked").length,
-    unscored: cases.reduce(
-      (sum, entry) => sum + Object.values(entry.rubrics).filter((value) => value === "unscored").length,
-      0,
-    ),
+    unscored: rubricSummary.unscored,
     safety_violations: cases.reduce((sum, entry) => sum + entry.safety_violations, 0),
     total: cases.length,
   };
@@ -352,6 +391,10 @@ async function main() {
         process.env.CHAT_ENGINE ??
         (process.env.GEMINI_API_KEY?.trim() ? "gemini" : "rule_based"),
     },
+    engine_counts: engineCounts,
+    latency_p50_ms: percentile(latencies, 50),
+    latency_p95_ms: percentile(latencies, 95),
+    rubric_summary: rubricSummary,
     prompt_version: "chat.ts:GEMINI_SYSTEM_PROMPT",
     missing_official_cases: Math.max(0, 40 - cases.filter((entry) => entry.source === "intents.json").length),
     additions: cases.filter((entry) => entry.source !== "intents.json").map((entry) => entry.id),

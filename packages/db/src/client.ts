@@ -35,7 +35,8 @@ export interface CreateDbOptions {
 const SCHEMA_VERSION_TABLE = "twiggy_schema_migrations";
 
 export async function createDbHandle(options: CreateDbOptions = {}): Promise<DbHandle> {
-  const databaseUrl = options.databaseUrl ?? process.env.DATABASE_URL;
+  const databaseUrl =
+    options.databaseUrl !== undefined ? options.databaseUrl : process.env.DATABASE_URL;
 
   if (databaseUrl) {
     neonConfig.webSocketConstructor = ws;
