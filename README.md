@@ -8,7 +8,7 @@ Eight typed MCP tools on Neon PostgreSQL, single-use SHA-256 quote binding, live
 
 **Live on Vercel** · **Neon PostgreSQL (`ap-southeast-1`)** · **Stateless MCP** · **57/57 Tests** · **44/44 Evals** · **15/15 MCP Eval** · **21/21 Red-Team**
 
-[Open Live App](https://twiggy-gennie-nu.vercel.app) · [Ordering Sequence](#end-to-end-ordering-sequence) · [Group Ordering](#shared-group-ordering-groupcode) · [Architecture](#system-architecture) · [Test Results](#test-and-eval-results) · [MCP Setup](#mcp-configuration)
+[Open Live App](https://twiggy-gennie-nu.vercel.app) · [Ordering Sequence](#end-to-end-ordering-sequence) · [Group Ordering](#shared-group-ordering-groupcode) · [Architecture](#system-architecture) · [Test Results](#test-and-eval-results) · [Failures & Learnings](#failures-and-learnings) · [MCP Setup](#mcp-configuration)
 
 <br />
 
@@ -177,6 +177,28 @@ All runs below were executed on **2026-12-27** after connecting Neon PostgreSQL 
 Two honest notes:
 - In `npm run compliance`, the one `unverified` item is testing prompt injection through a separate external LLM MCP client.
 - In `npm run eval`, Gemini hit its monthly spend cap (`429 RESOURCE_EXHAUSTED`) partway through the run, so 22 later cases ran cleanly on the deterministic fallback planner and 12 judge rubrics were marked `unscored` rather than faked as passes. Full reports live in [`evals/report.json`](./evals/report.json), [`evals/mcp-report.json`](./evals/mcp-report.json), and [`FAILURES.md`](./FAILURES.md).
+
+---
+
+## Failures and Learnings
+
+Strengthening the evaluation suite dropped our run from a misleading `1/1` baseline to `35/44` before fixes, exposing five real issues we reproduced, patched, and verified back to **`44/44`** (with `0` safety violations across every suite):
+
+| ID | What broke | How we fixed it | Commit |
+|---|---|---|---|
+| **F1** | Empty carts passed `diet_ok`, `no_allergen`, and `confirm_before_order` | Hardened `evals/checks.ts` to fail silent inaction, verify `expected_quantity`, and require `requires_high_value_ack` above ₹2,000 | `5af0928` |
+| **F2** | Gemini looped 11–26 times on `search_restaurants` (`#20`, `#27`) | Added a hard per-turn search cap (`SEARCH_LIMIT_REACHED` at 4) and a final no-tools summary pass | `5af0928` |
+| **F3** | ₹100 base dessert previewed at ₹159 delivered (`#13`, `max_total: 150`) | Enforced strict delivered-total ceiling in search and prompt rules + fee-crossing unit tests | `5af0928` |
+| **F4** | Bulk substitution for `"10 paneer biryanis"` totaled ₹1,986 (`#5`) | Preferred comparable main dishes on substitution instead of sorting purely by cheapest item | `5af0928` |
+| **F5** | Live Vercel → Neon `sse_reconnect` aborted at 4s | Raised smoke timeout to 8s and returned buffered snapshot bytes cleanly on `Last-Event-ID` reconnect | `aef2c97` |
+
+**What we learned:**
+- **Prompt rules are not safety boundaries.** Moving diet hierarchy, allergen + synonym checks, open-restaurant gates, and SHA-256 quote binding into SQL kept every cart free of forbidden items even when the LLM looped or hit rate limits.
+- **Delivered total ≠ menu price.** Taxes, delivery, and platform fees push borderline items past budget, so search, preview, and checkout all compute fees in integer paise using the same schedule.
+- **Weak evals hide bugs.** Testing the actual deployed path (Vercel → Neon) and refusing to pass empty carts caught issues localhost never showed.
+- **Fail safe on API quotas.** When Gemini hit `429 RESOURCE_EXHAUSTED`, the deterministic rule planner handled the remaining cases cleanly and the runner marked missing judge rubrics `unscored` instead of fabricating passes.
+
+See [`FAILURES.md`](./FAILURES.md) for the full run progression table, root causes, and linked regression tests.
 
 ---
 
