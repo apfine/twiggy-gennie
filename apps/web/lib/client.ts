@@ -88,6 +88,49 @@ export async function startEvalSession(body: {
   return json;
 }
 
+export async function loginSession(body: {
+  email: string;
+  password: string;
+}): Promise<{ profile: Profile | null }> {
+  const response = await fetch("/api/session", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind: "login", ...body }),
+  });
+  const json = await parseJson(response);
+  if (!response.ok || json?.ok === false) {
+    throw new Error(json?.error?.message ?? "Invalid email or password");
+  }
+  return { profile: json.profile ?? null };
+}
+
+export async function signupSession(body: {
+  email: string;
+  password: string;
+  city: string;
+  diet: string;
+  allergens: string[];
+  budget?: number;
+}): Promise<{ profile: Profile | null }> {
+  const response = await fetch("/api/session", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind: "signup", ...body }),
+  });
+  const json = await parseJson(response);
+  if (!response.ok || json?.ok === false) {
+    throw new Error(json?.error?.message ?? "Could not create account");
+  }
+  return { profile: json.profile ?? null };
+}
+
+export async function fetchOrders(): Promise<any[]> {
+  const json = await api<{ orders: any[] }>("/api/orders");
+  return json.orders ?? [];
+}
+
 export async function loadSession(): Promise<{ profile: Profile | null }> {
   const response = await fetch("/api/session", { credentials: "include" });
   const json = await parseJson(response);
