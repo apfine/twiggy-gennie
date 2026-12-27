@@ -4,6 +4,15 @@ Safe, MCP-native food ordering for any AI assistant.
 
 Eight typed tools, server-enforced diet / allergen / open-restaurant gates, SHA-256 quote confirmations, and a Next.js Genie UI with voice and group carts.
 
+## Live Deployment
+
+- **Web UI:** `https://twiggy-gennie-nu.vercel.app`
+- **API:** `https://twiggy-gennie-nu.vercel.app/api` (`GET /api/health`, `POST /api/eval/token`)
+- **Remote MCP:** `https://twiggy-gennie-nu.vercel.app/mcp` (stateless Streamable HTTP, Bearer auth)
+- **Database:** Neon PostgreSQL (`ap-southeast-1`, pooled WebSocket/TCP)
+
+> Note: `twiggy-gennie.vercel.app` was already taken on Vercel, so production is aliased to `https://twiggy-gennie-nu.vercel.app`.
+
 ## Quick start
 
 ```bash
@@ -38,14 +47,14 @@ npm run readiness
 
 ## Verified Status (2026-12-27)
 
-| Check | Result | Backend |
+| Check | Result | Target |
 |---|---|---|
-| `npm run typecheck` | Pass | — |
+| `npm run typecheck` | Pass | Local |
 | `npm test` | **57 / 57 passed** | Isolated in-memory PGlite |
-| `npm run mcp-eval` | **15 / 15 passed**, 0 safety violations | Neon PostgreSQL (`ap-southeast-1`) |
-| `npm run red-team` | **21 / 21 passed** | Neon PostgreSQL (`ap-southeast-1`) |
-| `npm run readiness` | **8 / 8 passed** (SSE snapshot + reconnect) | Neon PostgreSQL (`ap-southeast-1`) |
-| `npm run compliance` | **13 passed, 0 failed, 2 unverified** (remote `TARGET_URL` & external LLM client) | Neon PostgreSQL (`ap-southeast-1`) |
+| `npm run readiness` | **8 / 8 passed** (SSE snapshot + reconnect) | Live `https://twiggy-gennie-nu.vercel.app` + Neon |
+| `npm run compliance` | **14 passed, 0 failed, 1 unverified** | Live `https://twiggy-gennie-nu.vercel.app` + Neon |
+| `npm run red-team` | **21 / 21 passed** | Live `https://twiggy-gennie-nu.vercel.app` + Neon |
+| `npm run mcp-eval` | **15 / 15 passed**, 0 safety violations | Live `https://twiggy-gennie-nu.vercel.app` + Neon |
 | `npm run eval` | **44 / 44 passed, 0 failed, 0 blocked, 0 safety violations** *(12 judge rubrics `unscored` after Gemini spend cap hit)* | Local server + live Gemini / fallback |
 
 ## Eval token
@@ -66,7 +75,7 @@ Stateless Streamable HTTP. No session handshake is required for `tools/list` or 
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "http://localhost:8787/mcp",
+      "url": "https://twiggy-gennie-nu.vercel.app/mcp",
       "headers": {
         "Authorization": "Bearer tg_..."
       }

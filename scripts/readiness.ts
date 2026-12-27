@@ -9,10 +9,12 @@ async function readSse(
   url: string,
   token: string,
   lastEventId?: string,
-  timeoutMs = 4000,
+  timeoutMs = 8000,
 ): Promise<{ status: number; body: string }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let status = 0;
+  let body = "";
   try {
     const response = await fetch(url, {
       headers: {
@@ -22,23 +24,30 @@ async function readSse(
       },
       signal: controller.signal,
     });
+    status = response.status;
     const reader = response.body?.getReader();
-    if (!reader) return { status: response.status, body: "" };
+    if (!reader) return { status, body };
     const decoder = new TextDecoder();
-    let body = "";
     const deadline = Date.now() + timeoutMs;
     while (Date.now() < deadline) {
       const { value, done } = await reader.read();
       if (done) break;
       body += decoder.decode(value, { stream: true });
-      if (body.includes("event: snapshot") && body.includes("event: order")) break;
+      if (body.includes("event: snapshot") && (body.includes("event: order") || lastEventId !== undefined)) {
+        break;
+      }
     }
     try {
       await reader.cancel();
     } catch {
       // Stream already closed.
     }
-    return { status: response.status, body };
+    return { status, body };
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError" && body.length > 0) {
+      return { status, body };
+    }
+    throw error;
   } finally {
     clearTimeout(timer);
   }

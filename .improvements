@@ -18,10 +18,10 @@ Updated (2026-12-27, local run, uncommitted):
 
 ## P0 — Verify a live submission
 
-- [ ] Deploy the API/MCP server with a persistent database and the seeded 120 restaurants and 3,000 dishes. Configure `PUBLIC_BASE_URL`, `ALLOWED_HOSTS`, `ALLOWED_ORIGINS`, and the web/API origins for that host.
-- [ ] Point `TARGET_URL` at the deployed host and run `npm run readiness`, `npm run compliance`, and `npm run red-team` against it. Investigate every failure and rerun after fixes.
+- [x] Deploy the API/MCP server with a persistent database and the seeded 120 restaurants and 3,000 dishes. Configure `PUBLIC_BASE_URL`, `ALLOWED_HOSTS`, `ALLOWED_ORIGINS`, and the web/API origins for that host. *(Deployed on Vercel + Neon PostgreSQL `ap-southeast-1` at `https://twiggy-gennie-nu.vercel.app`.)*
+- [x] Point `TARGET_URL` at the deployed host and run `npm run readiness`, `npm run compliance`, and `npm run red-team` against it. Investigate every failure and rerun after fixes. *(All passed 2026-12-27: readiness 8/8, compliance 14/14 local+remote with 1 external-LLM item unverified, red-team 21/21, mcp-eval 15/15.)*
 - [ ] Connect an external MCP client to the deployed `/mcp` endpoint using an isolated eval token. Verify tool discovery, search, cart edits, preview, approval, placement, tracking, and cancellation. Test an injected restaurant through that client.
-- [ ] Replace example URLs in the README with verified live API, MCP, and web URLs, plus exact client configuration and the date of the smoke test.
+- [x] Replace example URLs in the README with verified live API, MCP, and web URLs, plus exact client configuration and the date of the smoke test.
 
 **Done when:** an evaluator can provision a token and complete an order through a real MCP client on the public URL; the production smoke and load checks are recorded.
 

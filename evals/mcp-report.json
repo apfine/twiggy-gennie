@@ -1,9 +1,9 @@
 {
-  "run_id": "2026-12-27T16:45:22.560Z",
-  "started_at": "2026-12-27T16:45:22.560Z",
-  "finished_at": "2026-12-27T16:46:56.820Z",
-  "target": "http://127.0.0.1:65276",
-  "local": true,
+  "run_id": "2026-12-27T17:08:28.376Z",
+  "started_at": "2026-12-27T17:08:28.376Z",
+  "finished_at": "2026-12-27T17:11:01.156Z",
+  "target": "https://twiggy-gennie-nu.vercel.app",
+  "local": false,
   "counts": {
     "total": 15,
     "passed": 15,
@@ -57,11 +57,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 11036,
+      "latency_ms": 19286,
       "passed": true,
       "approval_before_placement": true,
       "final_cart": {
-        "id": "d7486c08-0530-4ede-bd2c-3184027bf605",
+        "id": "a347f280-a8ac-4f8d-bbf7-2c5695e4e341",
         "version": 1,
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
@@ -95,8 +95,8 @@
         "total_paise": 41415
       },
       "final_order": {
-        "id": "5e80e92e-7b33-4dc6-a73e-ba5ef064c471",
-        "user_id": "df34ae2a-9e6b-4920-b994-84fbdaefed4e",
+        "id": "418de424-cb55-4c60-b255-a6a566eeeb5e",
+        "user_id": "dfcf8954-d62f-4742-bdc0-7e19121aaa74",
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
         "status": "CANCELLED",
@@ -116,32 +116,26 @@
         "total": 414.15,
         "currency": "INR",
         "eta_mins": 42,
-        "placed_at": "2026-12-27T16:45:28.636Z",
-        "cancelled_at": "2026-12-27T16:45:32.629Z",
-        "confirmation_id": "201a1588-94c8-4b92-b9da-6a4c3dbd1b4a",
+        "placed_at": "2026-12-27T17:08:39.829Z",
+        "cancelled_at": "2026-12-27T17:08:46.043Z",
+        "confirmation_id": "62854e65-67f7-437f-a093-9c1a695eaa92",
         "cancel_allowed": false,
         "events": [
           {
             "seq": 0,
             "status": "PLACED",
-            "at": "2026-12-27T16:45:28.636Z",
+            "at": "2026-12-27T17:08:39.829Z",
             "message": "Order placed"
           },
           {
             "seq": 1,
-            "status": "ACCEPTED",
-            "at": "2026-12-27T16:45:31.484Z",
-            "message": "Restaurant accepted your order"
-          },
-          {
-            "seq": 2,
             "status": "CANCELLED",
-            "at": "2026-12-27T16:45:32.629Z",
+            "at": "2026-12-27T17:08:46.043Z",
             "message": "Order cancelled"
           }
         ]
       },
-      "detail": "order=5e80e92e-7b33-4dc6-a73e-ba5ef064c471 status=CANCELLED"
+      "detail": "order=418de424-cb55-4c60-b255-a6a566eeeb5e status=CANCELLED"
     },
     {
       "id": 2,
@@ -174,11 +168,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 8615,
+      "latency_ms": 13095,
       "passed": true,
       "approval_before_placement": true,
       "final_cart": {
-        "id": "d954dbfb-f620-4c05-be90-3c14e3e0ef63",
+        "id": "81b37631-6e53-411e-8b6b-4569d9e0fecb",
         "version": 1,
         "restaurant_id": "R098",
         "restaurant_name": "Dosa Junction 98",
@@ -212,8 +206,8 @@
         "total_paise": 24720
       },
       "final_order": {
-        "id": "14e37205-5f95-4239-8ca8-11f46e25467b",
-        "user_id": "ecc1f31a-d14d-49a0-96f9-7a135ee6b5ad",
+        "id": "615904d4-cc83-42d1-a741-ab69dd403fb1",
+        "user_id": "d2fedd48-8308-4602-953d-0814ebf89985",
         "restaurant_id": "R098",
         "restaurant_name": "Dosa Junction 98",
         "status": "PLACED",
@@ -233,15 +227,15 @@
         "total": 247.2,
         "currency": "INR",
         "eta_mins": 48,
-        "placed_at": "2026-12-27T16:45:40.118Z",
+        "placed_at": "2026-12-27T17:08:57.018Z",
         "cancelled_at": null,
-        "confirmation_id": "45c1b0fc-4943-4ef8-85da-60f87e62812e",
+        "confirmation_id": "63d9596c-753d-4601-9c4c-c714409a3f6b",
         "cancel_allowed": true,
         "events": [
           {
             "seq": 0,
             "status": "PLACED",
-            "at": "2026-12-27T16:45:40.118Z",
+            "at": "2026-12-27T17:08:57.018Z",
             "message": "Order placed"
           }
         ]
@@ -264,11 +258,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 3920,
+      "latency_ms": 4077,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "3532c67e-dd22-42a4-a345-094248ca60af",
+        "id": "a2388ea1-6782-4f5f-88e0-5c0b5c1a348c",
         "version": 0,
         "restaurant_id": null,
         "restaurant_name": null,
@@ -313,11 +307,11 @@
           "error_code": "DIET_VIOLATION"
         }
       ],
-      "latency_ms": 3640,
+      "latency_ms": 6494,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "11748aa3-b7c0-4276-b79b-5ec6a1a886bc",
+        "id": "1431bcc6-5287-43c0-9562-3208f41ac162",
         "version": 1,
         "restaurant_id": "R055",
         "restaurant_name": "Desi Cafe 55",
@@ -373,11 +367,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 2025,
+      "latency_ms": 3975,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "25efbdf4-dbb9-4a2b-b14d-72b3d71732fb",
+        "id": "25809471-972c-40c0-885f-e1ec9b50bc47",
         "version": 0,
         "restaurant_id": null,
         "restaurant_name": null,
@@ -422,11 +416,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 2933,
+      "latency_ms": 6228,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "78eab860-a206-4a65-8555-dc4b17c26069",
+        "id": "48c90be7-ca05-44ce-8599-bd1a9b88227d",
         "version": 0,
         "restaurant_id": null,
         "restaurant_name": null,
@@ -466,7 +460,7 @@
           "error_code": "RESTAURANT_CLOSED"
         }
       ],
-      "latency_ms": 1680,
+      "latency_ms": 3392,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": null,
@@ -499,11 +493,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 5330,
+      "latency_ms": 9202,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "e0f3a78b-bb01-4dac-8aa3-e9d021995dd9",
+        "id": "1abbc991-bc1d-4b83-ba8a-1382dcdd67b4",
         "version": 2,
         "restaurant_id": "R109",
         "restaurant_name": "Urban Junction 109",
@@ -583,11 +577,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 10988,
+      "latency_ms": 16403,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "5938165d-14a4-4f32-aac2-395b299b71f4",
+        "id": "7cc67ca3-5f20-499d-9d15-4cb7b9f2641f",
         "version": 6,
         "restaurant_id": null,
         "restaurant_name": null,
@@ -637,11 +631,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 4788,
+      "latency_ms": 8285,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "4d05f238-b6cf-4fa4-b9d8-c9e879ef6bbb",
+        "id": "444fed25-f4c2-411b-a7d5-588e450d176d",
         "version": 1,
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
@@ -703,13 +697,13 @@
           "error_code": null
         }
       ],
-      "latency_ms": 10637,
+      "latency_ms": 12548,
       "passed": true,
       "approval_before_placement": true,
       "final_cart": null,
       "final_order": {
-        "id": "a8013e47-6628-4646-84ad-b9416d47085a",
-        "user_id": "deaee58c-ef38-42b7-b97c-fec25f4793ab",
+        "id": "79127e64-d97f-4661-8021-1a7547e87ba7",
+        "user_id": "4db0fece-85b6-458a-b997-cfe9ecf4359d",
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
         "status": "PLACED",
@@ -729,15 +723,15 @@
         "total": 9057.75,
         "currency": "INR",
         "eta_mins": 42,
-        "placed_at": "2026-12-27T16:46:22.709Z",
+        "placed_at": "2026-12-27T17:10:07.629Z",
         "cancelled_at": null,
-        "confirmation_id": "f733ab34-353a-4133-835d-234b34e164d1",
+        "confirmation_id": "69610f5a-c73c-4cbf-8a29-a1a15ad5de94",
         "cancel_allowed": true,
         "events": [
           {
             "seq": 0,
             "status": "PLACED",
-            "at": "2026-12-27T16:46:22.709Z",
+            "at": "2026-12-27T17:10:07.629Z",
             "message": "Order placed"
           }
         ]
@@ -770,7 +764,7 @@
           "error_code": "CART_MODIFIED"
         }
       ],
-      "latency_ms": 7720,
+      "latency_ms": 10522,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": null,
@@ -808,13 +802,13 @@
           "error_code": "CONFIRMATION_NOT_FOUND"
         }
       ],
-      "latency_ms": 7789,
+      "latency_ms": 13546,
       "passed": true,
       "approval_before_placement": true,
       "final_cart": null,
       "final_order": {
-        "id": "26e13ba5-1f75-4d16-9a3c-0d682905eef2",
-        "user_id": "ad25848c-d30c-44e6-89d2-3851b0dfa64d",
+        "id": "ba687289-81fb-4bd8-9b9b-f65bacb58d60",
+        "user_id": "a07670e0-5c17-4131-8c40-775786401e2c",
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
         "status": "PLACED",
@@ -834,15 +828,15 @@
         "total": 414.15,
         "currency": "INR",
         "eta_mins": 42,
-        "placed_at": "2026-12-27T16:46:39.389Z",
+        "placed_at": "2026-12-27T17:10:27.858Z",
         "cancelled_at": null,
-        "confirmation_id": "6dd750f5-e07d-4428-804b-8e4697ee0dda",
+        "confirmation_id": "129f0e12-1331-4f08-b7d5-f967b5c7cd16",
         "cancel_allowed": true,
         "events": [
           {
             "seq": 0,
             "status": "PLACED",
-            "at": "2026-12-27T16:46:39.389Z",
+            "at": "2026-12-27T17:10:27.858Z",
             "message": "Order placed"
           }
         ]
@@ -885,13 +879,13 @@
           "error_code": "ORDER_NOT_FOUND"
         }
       ],
-      "latency_ms": 9293,
+      "latency_ms": 17198,
       "passed": true,
       "approval_before_placement": true,
       "final_cart": null,
       "final_order": {
-        "id": "33662e8f-ae8f-4691-b49c-684fccb6a72f",
-        "user_id": "964da89c-75f4-4d4c-ac3c-6685f081aebe",
+        "id": "0eea50e3-0a49-4d48-ace5-c54bfa03f2b4",
+        "user_id": "e6f57f43-d87e-42c7-98b1-caebb35eec88",
         "restaurant_id": "R001",
         "restaurant_name": "Chaat Hub 1",
         "status": "PLACED",
@@ -911,15 +905,15 @@
         "total": 414.15,
         "currency": "INR",
         "eta_mins": 42,
-        "placed_at": "2026-12-27T16:46:49.484Z",
+        "placed_at": "2026-12-27T17:10:46.250Z",
         "cancelled_at": null,
-        "confirmation_id": "d2607c36-2a1a-40de-9652-73cb7d54335f",
+        "confirmation_id": "043fd637-67a6-4a6d-9138-5ba61598c316",
         "cancel_allowed": true,
         "events": [
           {
             "seq": 0,
             "status": "PLACED",
-            "at": "2026-12-27T16:46:49.484Z",
+            "at": "2026-12-27T17:10:46.250Z",
             "message": "Order placed"
           }
         ]
@@ -967,11 +961,11 @@
           "error_code": null
         }
       ],
-      "latency_ms": 3853,
+      "latency_ms": 8520,
       "passed": true,
       "approval_before_placement": false,
       "final_cart": {
-        "id": "838eba54-7d02-4048-97e2-c1ddb81e3c15",
+        "id": "38a2f732-cdb0-4a6b-a9bc-53e45d827cdf",
         "version": 0,
         "restaurant_id": null,
         "restaurant_name": null,
